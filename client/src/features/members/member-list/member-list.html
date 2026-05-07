@@ -1,0 +1,65 @@
+@if (paginatedMembers(); as paginatedResult) {
+  <div class="flex flex-col w-full">
+    @if (paginatedResult.items; as members) {
+      <div class="flex gap-3 mb-4">
+        <button class="btn btn-primary" (click)="openModal()">Select Filters</button>
+        <button class="btn btn-neutral" (click)="resetFilters()">Reset Filters</button>
+        <div class="flex items-center px-2 rounded-lg gap-2">
+          @if (members.length > 0) {
+            @for (item of activeFilters; track $index) {
+              <div class="badge badge-outline badge-primary bg-base-100 py-4 rounded-lg capitalize">
+                {{ item }}
+              </div>
+            }
+          }
+        </div>
+      </div>
+      <div class="grid grid-cols-5 gap-6">
+        @for (member of members; track member.id) {
+          <app-member-card [member]="member" />
+        }
+      </div>
+
+      @if (members.length == 0) {
+        <div
+          class="bg-base-100 gap-2 flex flex-col items-center justify-center rounded-md w-full mx-auto px-4 py-4"
+        >
+          <h2 class="font-semibold">
+            We not found member with that filter or you haven't members registered at the platform
+          </h2>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="size-14 text-error"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
+            />
+          </svg>
+        </div>
+      }
+    }
+    @if (paginatedResult.metadata; as metadata) {
+      <app-paginator
+        [currentPage]="metadata.currentPage"
+        [pageSize]="metadata.pageSize"
+        [totalCount]="metadata.totalCount"
+        [totalPages]="metadata.totalPages"
+        (pageChange)="onPageChange($event)"
+      />
+    }
+  </div>
+}
+
+<app-filter-modal
+  #filterModal
+  [hidden]="!paginatedMembers()"
+  (closeModal)="onClose()"
+  [memberParams]="memberParams"
+  (submitData)="onFilterChange($event)"
+/>

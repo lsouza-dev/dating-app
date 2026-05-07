@@ -1,0 +1,12 @@
+<ngx-sonner-toaster position="bottom-right" duration="3000" theme="system"/>
+
+<app-nav />
+
+<div [class.mt-24]="router.url !== '/'">
+<div [class.container]="router.url !== '/'">                          
+<div [class.mx-auto]="router.url !== '/'">
+<div [class.px-6]="router.url !== '/'" class="w-dvw">
+  <router-outlet />
+</div>
+
+<app-confirm-dialog />

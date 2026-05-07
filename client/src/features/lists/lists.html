@@ -1,0 +1,34 @@
+<div class="tabs tabs-box tabs-lg text-primary w-fit">
+  @for (tab of tabs; track $index) {
+    <button
+      role="tab"
+      class="tab"
+      [class.tab-active]="likeParams.predicate === tab.value"
+      (click)="setPredicate(tab.value)"
+    >
+      {{ tab.label }}
+    </button>
+  }
+</div>
+
+@if (members(); as paginatedResult) {
+  @if (paginatedResult.items.length > 0) {
+    <div class="grid grid-cols-4 gap-6 mt-3">
+      @for (member of paginatedResult.items; track member.id) {
+        <app-member-card [member]="member" />
+      }
+      
+    </div>
+    @if(paginatedResult.metadata; as metadata){
+      <app-paginator 
+        [currentPage]="metadata.currentPage"
+        [pageSize]="metadata.pageSize"
+        [totalCount]="metadata.totalCount"
+        [totalPages]="metadata.totalPages"
+        (pageChange)="onPageChange($event)"
+      />
+    }
+  } @else {
+    <p>No one member has found at this page</p>
+  }
+}

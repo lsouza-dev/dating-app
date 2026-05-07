@@ -1,0 +1,23 @@
+<dialog 
+  #dialogRef
+  class="modal"
+>
+  <div class="modal-box">
+    <h3 class="font-bold text-lg">{{message}}</h3>
+    <p class="py-2">This action can't be undone</p>
+    <div class=" w-full grid grid-cols-2 gap-4">
+      <button 
+        class="btn btn-error"
+        (click)="cancel()"
+      >
+        Cancel
+      </button>
+      <button 
+        class="btn btn-primary"
+        (click)="confirm()"
+      >
+        Confirm
+      </button>
+    </div>
+  </div>
+</dialog>

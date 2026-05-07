@@ -1,0 +1,41 @@
+@if (!memberService.editMode()) {
+  @if (photos(); as photos) {
+    @if (photos.length > 0) {
+      <div class="grid grid-cols-4 auto-rows-min gap-3 p-5 h-[65vh] overflow-auto">
+        @for (photo of photos; track photo.id) {
+          <div class="relative">
+            <img [src]="photo.url" alt="photo of member" class="w-full rounded-lg" />
+            @if (!photo.isApproved) {
+              <div class="w-full h-full bg-base-300/70 rounded-lg absolute inset-0 flex items-end justify-center">
+                <button
+                  class="border-error border py-1 text-error px-2 text-xs font-bold rounded-lg mb-2"
+                >
+                  Awaiting approval
+                </button>
+              </div>
+            }
+
+            @if (accountService.currentUser()?.id === memberService.member()?.id) {
+              <app-delete-button
+                (clickEvent)="deletePhoto(photo.id)"
+                [disabled]="memberService.member()?.imageUrl == photo.url"
+                class="absolute top-1 left-1"
+              />
+              <app-star-button
+                (clickEvent)="setMainPhoto(photo)"
+                [disabled]="memberService.member()?.imageUrl == photo.url || !photo.isApproved"
+                [selected]="memberService.member()?.imageUrl == photo.url"
+                class="absolute right-1 top-1"
+              />
+            }
+            @if (!photo.isApproved) {}
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="text-center text-gray-500">No photos available</p>
+    }
+  }
+} @else {
+  <app-image-upload (uploadFile)="onUploadImage($event)" [loading]="loading()" />
+}

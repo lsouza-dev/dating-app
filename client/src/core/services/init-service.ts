@@ -1,0 +1,23 @@
+import { inject, Injectable } from '@angular/core';
+import { AccountService } from './account-service';
+import { of, tap } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class InitService {
+  private accountService = inject(AccountService)
+  init(){
+    return this.accountService.refreshToken().pipe(
+      tap( user => {
+        if(user){
+          this.accountService.setCurrentUser(user)
+          user.roles =  this.accountService.getRolesFromToken(user)
+          this.accountService.startTokenRefreshInterval()
+        }
+      })
+    )
+
+    return of(null)
+  }
+}

@@ -1,0 +1,35 @@
+@if (unnaprovedPhotos().length > 0) {
+  <div class="grid grid-cols-4 gap-6">
+    @for (photo of unnaprovedPhotos(); track photo.id) {
+      <div>
+        <div>
+          <img [src]="photo.url" alt="Photo for approval" class="rounded-lg" />
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-2">
+          <button
+            class="btn btn-success"
+            (click)="confirmApprove(photo)"
+            [disabled]="photo.id === currentPhoto()?.id && isLoading()"
+          >
+            @if (photo.id === currentPhoto()?.id && action === "approve") {
+              <span class="loading loading-spinner size-4 self-center"></span>
+            }
+            Approve
+          </button>
+          <button
+            class="btn btn-error"
+            (click)="confirmReject(photo)"
+            [disabled]="photo.id === currentPhoto()?.id && isLoading()"
+          >
+            @if (photo.id === currentPhoto()?.id && action === "reject") {
+              <span class="loading loading-spinner size-4 self-center"></span>
+            }
+            Reject
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+} @else {
+  <p>No one photo pending to approval</p>
+}

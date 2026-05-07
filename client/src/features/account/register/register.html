@@ -1,0 +1,89 @@
+<div class="card bg-base-100 w-1/2 mx-auto flex flex-col p-6 rounded-lg shadow-lg">
+  <div class="card-title tex-center flex flex-col text-3xl text-primary">
+    <h1>Sign up</h1>
+    <div class="card-body w-full">
+      <ul class="steps">
+        <li class="step step-primary">Credentials</li>
+        <li class="step" [class.step-primary]="currentSetp() === 2">Profile</li>
+      </ul>
+      @if (currentSetp() === 1) {
+        <form [formGroup]="credentialsForm" class="flex flex-col gap-4 px-2 w-full">
+          <app-text-input [label]="'Email'" [type]="'email'" formControlName="email" class="mt-3" />
+          <app-text-input [label]="'Display Name'" [type]="'text'" formControlName="displayName" />
+          <app-text-input [label]="'Password'" [type]="'password'" formControlName="password" />
+          <app-text-input
+            [label]="'Confirm Password'"
+            [type]="'password'"
+            formControlName="confirmPassword"
+          />
+
+          <div class="flex items-center gap-4 justify-end">
+            <button class="btn" (click)="cancel()">Cancel</button>
+            <button
+              [disabled]="!credentialsForm.valid"
+              class="btn btn-primary"
+              type="button"
+              (click)="nextStep()"
+            >
+              Next
+            </button>
+          </div>
+        </form>
+      }
+
+      @if (currentSetp() === 2) {
+        <form [formGroup]="profileForm" class="flex flex-col w-full gap-4 px-2">
+          <div class="flex  items-center text-left gap-2">
+            <div class="font-semibold">Gender:</div>
+            <div class="flex gap-4">
+              <label class="flex gap-3 items-center">
+                <span>Male</span>
+                <input
+                  type="radio"
+                  formControlName="gender"
+                  value="male"
+                  class="radio radio-primary"
+                />
+              </label>
+              <label class="flex gap-3 items-center">
+                <span>Female</span>
+                <input
+                  type="radio"
+                  formControlName="gender"
+                  value="female"
+                  class="radio radio-primary"
+                />
+              </label>
+            </div>
+          </div>
+
+          <app-text-input [label]="'Date of birth'" [type]="'date'" [maxDate]="getMaxDate()" formControlName="dateOfBirth" />
+          <app-text-input [label]="'City'" [type]="'text'" formControlName="city" />
+          <app-text-input [label]="'Country'" [type]="'text'" formControlName="country" />
+          <div class="flex items-center gap-4 justify-end">
+            <button class="btn" (click)="prevStep()">Return</button>
+            <button
+              [disabled]="!profileForm.valid"
+              class="btn btn-primary"
+              type="button"
+              (click)="register()"
+            >
+              Next
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+  
+  @if (validationErrors().length > 0){
+    <div class="mt-5 bg-gray-200 roundex-2xl w-1/2 p3 mx-auto">
+      <ul class="flex flex-col text-error space-y-1">
+        @for(error of validationErrors(); track $index){
+          <li>{{error}}</li>
+        }
+      </ul>
+    </div>
+  }
+
+</div>
