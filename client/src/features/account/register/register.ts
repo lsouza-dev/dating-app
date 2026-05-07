@@ -33,7 +33,7 @@ export class Register {
 
   constructor() {
     this.credentialsForm = this.fb.group({
-      email: ['lsouza.dev@gmail.com', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, Validators.email]],
       displayName: ['', [Validators.required, Validators.minLength(1)]],
       password: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(8)]],
       confirmPassword: ['', [Validators.required, this.matchValues('password')]],
